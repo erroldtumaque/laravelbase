@@ -17,6 +17,14 @@ return new class extends Migration
             $table->text('body');
             $table->timestamps();
         });
+
+         Schema::create('post_tag', function (Blueprint $table) {
+            $table->id();
+            // create a contstraint and if record is deleted cascade delete
+            $table->foreignIdFor(App\Models\Post::class, 'post_id')->constrained()->cascadeOnDelete();
+            $table->foreignIdFor(App\Models\Tag::class)->constrained()->cascadeOnDelete();
+            $table->timestamps();
+        });
     }
 
     /**
@@ -25,5 +33,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('posts');
+        Schema::dropIfExists('post_tag');
     }
 };
