@@ -12,7 +12,11 @@ class Job extends Model
 
     protected $table = 'job_listings';
 
-    protected $fillable = ['title', 'salary'];
+    // Changeable fields
+    // protected $fillable = ['title', 'salary', 'employer_id'];
+
+    // Unchangeable fields
+    protected $guarded = [];
 
     public function employer()
     {
