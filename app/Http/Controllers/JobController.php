@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Job;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class JobController extends Controller
 {
@@ -47,6 +50,13 @@ class JobController extends Controller
     }
 
     public function edit(Job $job){
+        // Gate::authorize('edit-job', $job);
+
+        // if the logged in user is not the owner of the job
+        // if($job->employer->user->isNot(Auth::user())) {
+        //     abort(403);
+        // }
+
         return view('jobs.edit', [
             'job' => $job,
         ]);

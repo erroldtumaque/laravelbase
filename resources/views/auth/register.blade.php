@@ -11,35 +11,35 @@
                     <x-form-field>
                         <x-form-label for="first_name">First Name</x-form-label>
                         <div class="mt-2">
-                            <x-form-input id="first_name" type="text" required/>
+                            <x-form-input name="first_name" id="first_name" type="text" required/>
                             <x-form-error name="first_name"></x-form-error>
                         </div>
                     </x-form-field>
                     <x-form-field>
                         <x-form-label for="last_name">Last Name</x-form-label>
                         <div class="mt-2">
-                            <x-form-input id="last_name" type="text" required/>
+                            <x-form-input name="last_name" id="last_name" type="text" required/>
                             <x-form-error name="last_name"></x-form-error>
                         </div>
                     </x-form-field>
                     <x-form-field>
                         <x-form-label for="email">Email</x-form-label>
                         <div class="mt-2">
-                            <x-form-input id="email" type="email" placeholder="0" required/>
+                            <x-form-input name="email" id="email" type="email" placeholder="" required/>
                             <x-form-error name="email"></x-form-error>
                         </div>
                     </x-form-field>
                      <x-form-field>
                         <x-form-label for="password">Password</x-form-label>
                         <div class="mt-2">
-                            <x-form-input id="password" type="password" placeholder="" required/>
+                            <x-form-input name="password" id="password" type="password" placeholder="" required/>
                             <x-form-error name="password"></x-form-error>
                         </div>
                     </x-form-field>
                      <x-form-field>
                         <x-form-label for="password_confirmation">Confirm Password</x-form-label>
                         <div class="mt-2">
-                            <x-form-input id="password_confirmation" type="password_confirmation" placeholder="" required/>
+                            <x-form-input name="password_confirmation" id="password_confirmation" type="password" placeholder="" required/>
                             <x-form-error name="password_confirmation"></x-form-error>
                         </div>
                     </x-form-field>
@@ -48,7 +48,7 @@
         </div>
         <div class="mt-6 flex items-center justify-end gap-x-6">
             <div>
-                <a href="/" class="text-sm/6 font-semibold text-gray-900">Cancel</button>
+                <a href="/" class="text-sm/6 font-semibold text-gray-900">Cancel</a>
             </div>
             <x-form-button>Register</x-form-button>
         </div>

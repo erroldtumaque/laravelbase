@@ -24,8 +24,9 @@ Route::view('/contact','contact');
 // });
 // | same as
 // V
-Route::resource('jobs', JobController::class);
-
+//Route::resource('jobs', JobController::class);
+//Route::resource('jobs', JobController::class)->only([['index','show']]);
+//Route::resource('jobs', JobController::class)->except([['index','show']])->middleware('auth');
 // Show default routes except
 // Route::resource('jobs', JobController::class, [
 //     'except' => ['edit']
@@ -36,8 +37,24 @@ Route::resource('jobs', JobController::class);
 //     'only' => ['edit']
 // ]);
 
+Route::controller(JobController::class)->group(function(){
+    Route::get('/jobs','index');
+    Route::get('/jobs/create','create');
+    Route::get('/jobs/{job}','show');
+    Route::post('/jobs','store')
+        ->middleware('auth');
+    Route::get('/jobs/{job}/edit','edit')
+        ->middleware('auth')
+        ->can('edit', 'job');
+    Route::patch('/jobs/{job}','update');
+    Route::delete('/jobs/{job}','destroy');
+});
+
+
+
 Route::get('/register', [RegisteredUserController::class, 'create']);
-Route::get('/register', [RegisteredUserController::class, 'store']);
+Route::post('/register', [RegisteredUserController::class, 'store']);
 
 Route::get('/login', [SessionController::class, 'create']);
-Route::get('/login', [SessionController::class, 'store']);
+Route::post('/login', [SessionController::class, 'store']);
+Route::post('/logout', [SessionController::class, 'destroy']);
