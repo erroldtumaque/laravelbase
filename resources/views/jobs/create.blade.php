@@ -14,14 +14,14 @@
                     <x-form-field>
                         <x-form-label for="title">Title</x-form-label>
                         <div class="mt-2">
-                            <x-form-input id="title" type="text" placeholder="CEO" required/>
+                            <x-form-input name="title" id="title" type="text" placeholder="CEO" required/>
                             <x-form-error name="title"></x-form-error>
                         </div>
                     </x-form-field>
                     <x-form-field>
                         <x-form-label for="title">Salary</x-form-label>
                         <div class="mt-2">
-                            <x-form-input id="salary" type="text" placeholder="$50,000" required/>
+                            <x-form-input name="salary" id="salary" type="text" placeholder="$50,000" required/>
                             <x-form-error name="salary"></x-form-error>
                         </div>
                     </x-form-field>
